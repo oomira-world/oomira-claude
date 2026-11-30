@@ -18,7 +18,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const OOMIRA_TOOL = /^mcp__.*oomira.*__/i;
+//  BY THE TOOL'S OWN NAME, NOT ONLY THE SERVER'S (2026-11-30: in the desktop app the claude.ai connector's tools are named by an id,
+//  mcp__5bb462f7-...__setup_status, with no "oomira" in it, so the reminder never switched on in the chats most people have).
+const OOMIRA_TOOL = /^mcp__(.*oomira.*__.+|.+__(setup_status|setup_report_laptop|next_step|next_prompts|report_progress|queue_prompt|prompt_start|prompt_done|open_dashboard|open_checklist|declare_site|set_site_facts|close_session))$/i;
 //  Tools that only look are not work: nothing landed, so there is nothing to report.
 const LOOKS_ONLY = /^(Read|Glob|Grep|LS|WebFetch|WebSearch|ToolSearch|TodoWrite|TodoRead|Task|Agent|AskUserQuestion|ListMcpResourcesTool|ReadMcpResourceTool|Skill)$/;
 const REPORTS = /__(report_progress|mark_done|mark_blocked|prompt_done|close_session|setup_report_laptop)$/;
